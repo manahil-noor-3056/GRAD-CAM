@@ -23,7 +23,7 @@ file = st.file_uploader("Upload an image", type=["jpg", "jpeg", "png"])
 
 if file:
     img = Image.open(file).convert("RGB")
-    st.image(img, use_container_width=True)
+    st.image(img, width="stretch")
     with torch.no_grad():
         probs = torch.softmax(model(eval_tf(img).unsqueeze(0)), 1)[0]
     top = probs.topk(3)

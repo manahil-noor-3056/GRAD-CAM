@@ -17,7 +17,7 @@ cv2.moveWindow("Detector", 700, 100)  # keep this window outside the box above
 
 with mss.mss() as sct:
     while True:
-        frame = np.array(sct.grab(box))[:, :, :3]          # BGR
+        frame = np.ascontiguousarray(np.array(sct.grab(box))[:, :, :3])   # BGR
         rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
         with torch.no_grad():
             probs = torch.softmax(model(eval_tf(Image.fromarray(rgb)).unsqueeze(0)), 1)[0]
